@@ -1,0 +1,303 @@
+:root {
+    /* Paleta Pastel */
+    --color-bg-light: #F8F7F4;        /* Fondo Principal */
+    --color-primary-accent: #A2D9CE;  /* Verde Menta Suave - CTA */
+    --color-secondary-app: #D0E5FF;   /* Azul Claro */
+    --color-text-dark: #333D47;       /* Gris Oscuro Suave */
+    --color-muted-app: #6A798A;       /* Gris para texto secundario */
+    --color-primary-accent-dark: #72C7B7; /* CTA Final */
+
+    /* Colores del Calendario de la Imagen */
+    --calendar-header-bg: #D9F1EF; 
+    
+    /* Colores de Hábitos */
+    --habit-water-color: #B4E8D8;    
+    --habit-meditate-color: #E2BBE9; 
+    --habit-gym-color: #FFD4C4;      
+    --habit-read-color: #AECAD6;     
+    
+    /* Bandas de Color para Secciones */
+    --color-band-soft: #F7F9FA;      /* Banda Suave */
+    --color-band-white: #FFFFFF;     /* Banda Blanca Pura */
+    --color-dark-app: #333D47;       /* Banda Oscura */
+}
+
+/* --- ESTILOS GENERALES Y BANDAS DE COLOR --- */
+body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--color-text-dark);
+}
+
+.bg-band-soft { background-color: var(--color-band-soft) !important; }
+.bg-band-white { background-color: var(--color-band-white) !important; }
+.bg-primary-accent-dark { background-color: var(--color-primary-accent-dark) !important; }
+.bg-dark-app { background-color: var(--color-dark-app) !important; }
+
+/* Globales */
+.text-primary-accent { color: var(--color-primary-accent) !important; }
+.text-muted-app { color: var(--color-muted-app) !important; }
+.shadow-lg-app { box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.12) !important; }
+
+/* --- NAVEGACIÓN --- */
+.app-navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Alineación vertical */
+}
+
+.app-mockup {
+    background-color: var(--color-band-white); 
+    border-radius: 18px;
+    border: 1px solid #f0f0f0;
+    margin-top: 3rem;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header del Mockup (Calendario) */
+.mockup-calendar-header {
+    background-color: var(--calendar-header-bg);
+    padding: 40px 0;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    font-size: 2rem;
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.calendar-nav-month {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-muted-app);
+    margin: 15px 0 20px 0;
+}
+
+/* --- CALENDARIO --- */
+.calendar-table {
+    width: 100%;
+    border-collapse: separate; /* espaciado de celdas */
+    border-spacing: 0 5px; /* Espaciado vertical entre filas */
+}
+
+.calendar-table th, .calendar-table td {
+    text-align: center;
+    padding: 5px 0;
+    vertical-align: top; 
+    border: none !important; /* Eliminar bordes de tabla por defecto */
+    position: relative;
+}
+
+/* Días de la semana (Headers) */
+.day-header {
+    font-weight: 700;
+    color: var(--color-text-dark);
+    font-size: 0.9rem;
+    padding-bottom: 10px !important;
+}
+
+/* Número del día */
+.day-number {
+    font-size: 1rem;
+    font-weight: 500;
+    display: block;
+    cursor: pointer;
+    margin-bottom: 5px;
+    color: var(--color-text-dark);
+}
+
+/* Días fuera del mes */
+.outside-month .day-number {
+    color: #CED4DA; 
+}
+
+/* Día Actual */
+.current-day .day-number {
+    font-weight: 700;
+    color: var(--color-primary-accent);
+}
+
+/* --- ESTILOS DE ETIQUETAS Y MARCADORES --- */
+
+/* Celda con Etiqueta */
+.habit-tag-cell {
+    padding-top: 10px !important; 
+}
+
+/* Etiqueta de Evento */
+.event {
+    font-size: 0.7rem;
+    color: var(--color-text-dark);
+    border-radius: 4px;
+    padding: 3px 6px;
+    display: inline-block;
+    margin-top: 2px;
+    white-space: nowrap;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+
+.tag-icon {
+    position: absolute;
+    top: 5px; /* Ajuste para el ícono en la esquina */
+    right: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* Colores de Hábito para Etiquetas y Iconos */
+.bg-habit-water { background-color: var(--habit-water-color); }
+.bg-habit-meditate { background-color: var(--habit-meditate-color); }
+.bg-habit-gym { background-color: var(--habit-gym-color); }
+.bg-habit-read { background-color: var(--habit-read-color); }
+
+/* Leyenda inferior (FLEXBOX) */
+.floating-tags-table {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 15px 0 20px 0;
+}
+.tag-item {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    opacity: 0.85;
+}
+
+
+/* --- GRÁFICAS Y BARRAS DE RACHA --- */
+
+.mockup-header-stats {
+    /* Fondo para el header de estadísticas, diferente al calendario */
+    background-color: var(--color-secondary-app);
+    padding: 0.75rem 1rem;
+    border-radius: 12px 12px 0 0;
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+
+.habit-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid; 
+    background-color: var(--color-band-white); /* Base blanca */
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Sombra sutil */
+}
+/* Colores de línea para las barras de racha */
+.habit-bar.bg-habit-read { border-left-color: var(--habit-read-color); }
+.habit-bar.bg-habit-water { border-left-color: var(--habit-water-color); }
+.habit-bar.bg-habit-meditate { border-left-color: var(--habit-meditate-color); }
+.habit-bar.bg-habit-gym { border-left-color: var(--habit-gym-color); }
+
+
+/* Estilos para las barras de cumplimiento */
+.chart-mockup {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end; 
+    height: 200px;
+    background-color: var(--color-band-white);
+    border: 1px solid #f0f0f0;
+}
+.chart-bar {
+    width: 80%;
+    border-radius: 5px 5px 0 0;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.chart-bar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    width: 15%;
+}
+
+/* Colores de las barras de gráfica */
+.chart-bar.bg-chart-read { background-color: var(--habit-read-color); }
+.chart-bar.bg-chart-water { background-color: var(--habit-water-color); }
+.chart-bar.bg-chart-meditate { background-color: var(--habit-meditate-color); }
+.chart-bar.bg-chart-gym { background-color: var(--habit-gym-color); }
+.chart-bar.bg-chart-accent { background-color: var(--color-primary-accent); }
+.chart-bar.bg-chart-secondary { background-color: var(--color-secondary-app); }
+
+
+/* --- CARACTERÍSTICAS --- */
+.card-body.text-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.icon-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- FOOTER --- */
+footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.icon-img { 
+    width: 60px; 
+    height: 60px;
+    object-fit: contain; /* imagen no se deforma */
+}
+
+
+/* --- INDICADOR DE HÁBITO COMPLETADO --- */
+
+/* Etiqueta de Evento (el look de las cajas pequeñas) */
+.event {
+    font-size: 0.7rem;
+    color: var(--color-text-dark); /* Texto oscuro para contraste en fondo pastel */
+    border-radius: 4px;
+    padding: 3px 6px;
+    display: block; /* ocupe su propia línea */
+    margin-top: 2px;
+    white-space: nowrap;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.day-completed {
+    /* Fondo sutil */
+    background-color: #f7f9fa; 
+    border-radius: 8px;
+}
+
+.habit-complete-indicator {
+    /* Es el "checkmark" visual */
+    position: absolute;
+    bottom: 5px; /* Posición inferior para que no choque con el número */
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-primary-accent-dark); /* Color más sólido */
+    border-radius: 50%;
+    z-index: 50;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para un efecto de "halo" */
+.day-completed .day-number {
+    color: var(--color-text-dark); /* Asegura que el número se vea si el fondo es claro */
+}
+
+
+

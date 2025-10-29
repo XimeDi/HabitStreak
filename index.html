@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+    <link rel="stylesheet" href="styles.css">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* CSS Personalizado se incluye aquí (ver sección 2) */
-    </style>
+
 </head>
 <body class="bg-light-soft">
 
@@ -37,7 +35,6 @@
                     <button id="main-cta" class="btn btn-primary-accent btn-lg rounded-pill px-5 shadow-sm-app fw-bold" data-bs-toggle="modal" data-bs-target="#signupModal">
                         Empieza Gratis
                     </button>
-                    <small class="d-block mt-3 text-muted-app">No requiere tarjeta de crédito.</small>
                 </div>
             </div>
             
@@ -49,51 +46,94 @@
                             Tu Calendario de Hábitos
                         </div>
                         
-                        <div class="mockup-body p-0">
-                            <div class="calendar-mockup p-3">
-                                <div class="calendar-nav-month">
-                                    <span>&lt; Junio 2025 &gt;</span>
-                                </div>
-                                
-                                <div class="weekdays">
-                                    <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
-                                </div>
-                                
-                                <div class="days">
-                                    <span class="day old">20</span><span class="day old">31</span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span>
-                                    <span class="day habit-icon">5
-                                        <div class="habit-tag-icon bg-habit-meditate">
-                                            </div>
-                                    </span>
-                                    
-                                    <span class="day">6</span><span class="day">7</span><span class="day habit-tag-day" data-habit="water">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span>
-                                    
-                                    <span class="day habit-tag-day" data-habit="water">13</span><span class="day current-day">14</span><span class="day">15</span><span class="day habit-tag-day" data-habit="meditate">16</span><span class="day habit-tag-day" data-habit="gym">17</span><span class="day">18</span><span class="day habit-tag-day" data-habit="read">19</span>
-                                    
-                                    <span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span>
-                                    
-                                    <span class="day">27</span><span class="day">28</span><span class="day">29</span><span class="day">30</span><span class="day">31</span><span class="day old">1</span><span class="day old">2</span>
-                                </div>
+                        <div class="calendar-wrapper p-3">
+                            <div class="calendar-nav-month">
+                                <span>&lt; Junio 2025 &gt;</span>
                             </div>
                             
-                            <div class="floating-tags">
+                            <table class="calendar-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="day-header">Lun</th>
+                                        <th class="day-header">Mar</th>
+                                        <th class="day-header">Mié</th>
+                                        <th class="day-header">Jue</th>
+                                        <th class="day-header">Vie</th>
+                                        <th class="day-header">Sáb</th>
+                                        <th class="day-header">Dom</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="outside-month"><span class="day-number">30</span></td>
+                                        <td class="outside-month"><span class="day-number">31</span></td>
+                                        
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">1</span></td> 
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">2</span></td>
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">3</span></td>
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">4</span></td>
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">5</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="day-number">6</span></td>
+                                        <td><span class="day-number">7</span></td>
+                                        <td class="day-toggleable" data-habits="water,gym,read,meditate"><span class="day-number">8</span></td>
+                                        <td><span class="day-number">9</span></td>
+                                        <td><span class="day-number">10</span></td>
+                                        <td><span class="day-number">11</span></td>
+                                        <td><span class="day-number">12</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">13</span></td>
+                                        <td class="day-toggleable" data-habits="meditate,gym,read"><span class="day-number">14</span></td>
+                                        <td><span class="day-number">15</span></td>
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">16</span></td>
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">17</span></td>
+                                        <td><span class="day-number">18</span></td>
+                                        <td class="day-toggleable" data-habits="water,meditate,gym,read"><span class="day-number">19</span></td>
+
+
+                                    <tr>
+                                        <td><span class="day-number">20</span></td>
+                                        <td><span class="day-number">21</span></td>
+                                        <td><span class="day-number">22</span></td>
+                                        <td><span class="day-number">23</span></td>
+                                        <td><span class="day-number">24</span></td>
+                                        <td><span class="day-number">25</span></td>
+                                        <td><span class="day-number">26</span></td>
+                                    <tr>
+                                        <td><span class="day-number">27</span></td>
+                                        <td><span class="day-number">28</span></td>
+                                        <td><span class="day-number">29</span></td>
+                                        <td><span class="day-number">30</span></td>
+
+                                        <td class="outside-month"><span class="day-number">1</span></td>
+                                        <td class="outside-month"><span class="day-number">2</span></td>
+                                        <td class="outside-month"><span class="day-number">3</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="floating-tags-table">
+                                <span class="tag-item bg-habit-read">Leer</span>
                                 <span class="tag-item bg-habit-water">Beber Agua</span>
                                 <span class="tag-item bg-habit-meditate">Meditar</span>
                                 <span class="tag-item bg-habit-gym">Gimnasio</span>
-                                <span class="tag-item bg-habit-read">Leer</span>
                             </div>
+                        </div>
 
-                            <div class="px-3 pb-3 pt-4">
-                                <div class="row text-center border-top border-light pt-3">
-                                    <div class="col-4">
+
+                            <div class="px-3 pb-3 pt-4 border-top border-light">
+                                <div class="row text-center">
+                                    <div class="col-4" id="stat-streak">
                                         <span class="d-block fw-bold display-6 text-primary-accent">14</span>
                                         <small class="text-muted-app">Días de Racha</small>
                                     </div>
-                                    <div class="col-4">
+                                    <div class="col-4" id="stat-compliance">
                                         <span class="d-block fw-bold display-6 text-primary-accent">85%</span>
                                         <small class="text-muted-app">Cumplimiento</small>
                                     </div>
-                                    <div class="col-4">
+                                    <div class="col-4" id="stat-active-habits">
                                         <span class="d-block fw-bold display-6 text-primary-accent">6</span>
                                         <small class="text-muted-app">Hábitos Activos</small>
                                     </div>
@@ -103,7 +143,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+
     </header>
 
     <section id="features" class="py-5 bg-band-white">
@@ -115,7 +155,7 @@
                     <div class="card card-feature h-100 shadow-sm-app">
                         <div class="card-body text-center">
                             <div class="icon-circle bg-secondary-light">
-                                <img src="URL_IMAGEN_ICONO_REGISTRO" alt="Registro Flexible" class="img-fluid icon-img">
+                                <img src="https://marketplace.canva.com/u__vs/MADtYpu__vs/1/thumbnail_large/canva-clock-outline-icon-MADtYpu__vs.png" alt="Registro Flexible" class="img-fluid icon-img">
                             </div>
                             <h5 class="card-title mt-3 fw-bold">Registro Flexible</h5>
                             <p class="card-text text-muted-app">Mide por cantidad o por tiempo. Adaptable a todos tus objetivos.</p>
@@ -127,7 +167,7 @@
                     <div class="card card-feature h-100 shadow-sm-app">
                         <div class="card-body text-center">
                             <div class="icon-circle bg-tertiary-light">
-                                <img src="URL_IMAGEN_ICONO_ORGANIZACION" alt="Organización Inteligente" class="img-fluid icon-img">
+                                <img src="https://images.vexels.com/media/users/3/206164/isolated/preview/9c2166c157dce721fdaaeec772e03c0b-icono-de-trazo-de-agenda-rosa.png" alt="Organización Inteligente" class="img-fluid icon-img">
                             </div>
                             <h5 class="card-title mt-3 fw-bold">Organización Inteligente</h5>
                             <p class="card-text text-muted-app">Categoriza tus hábitos (Salud, Finanzas, Estudio) para un seguimiento ordenado.</p>
@@ -139,7 +179,7 @@
                     <div class="card card-feature h-100 shadow-sm-app">
                         <div class="card-body text-center">
                             <div class="icon-circle bg-primary-light">
-                                <img src="URL_IMAGEN_ICONO_ANALISIS" alt="Análisis Visual" class="img-fluid icon-img">
+                                <img src="https://images.twinkl.co.uk/tw1n/image/private/t_630/u/ux/block-graph_ver_1.png" alt="Análisis Visual" class="img-fluid icon-img">
                             </div>
                             <h5 class="card-title mt-3 fw-bold">Análisis Visual</h5>
                             <p class="card-text text-muted-app">Visualiza tu progreso en calendarios y gráficas de cumplimiento. La claridad inspira acción.</p>
@@ -151,7 +191,7 @@
                     <div class="card card-feature h-100 shadow-sm-app">
                         <div class="card-body text-center">
                             <div class="icon-circle bg-secondary-light">
-                                <img src="URL_IMAGEN_ICONO_RACHA" alt="Poder de la Racha" class="img-fluid icon-img">
+                                <img src="https://cdn-icons-png.freepik.com/512/1394/1394952.png" alt="Poder de la Racha" class="img-fluid icon-img">
                             </div>
                             <h5 class="card-title mt-3 fw-bold">El Poder de la Racha</h5>
                             <p class="card-text text-muted-app">Gamifica tu progreso. No rompas la cadena de la consistencia.</p>
@@ -235,13 +275,39 @@
     <footer class="py-4 bg-dark-app text-white-50">
         <div class="container text-center">
             <p class="mb-0 small">&copy; 2025 HabitStreak. Todos los derechos reservados.</p>
-            <p class="mb-0 small">Diseño Pastel y Calmado.</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // JS simple
-    </script>
+    <script src="script.js"></script>
+
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary-accent-dark text-white">
+                    <h5 class="modal-title fw-bold" id="signupModalLabel">🎉 Únete a HabitStreak</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signup-form">
+                        <p class="text-muted-app">Simulación de registro. Haz clic en "Registrarme" para ver el mensaje final.</p>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" form="signup-form" id="register-button" class="btn btn-primary-accent rounded-pill fw-bold">Registrarme</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
